@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F8F2E7;
+  --color-paper-shadow: #EEE3CF;
+  --color-primary-text: #171717;
+  --color-secondary-text: #545454;
+  --color-accent-brown: #9B6B3F;
+  --color-borders: #BDAE97;
+  --color-button-black: #1B1B1B;
+  --color-button-text: #FFFFFF;
+  --color-receipt-lines: #A59A86;
+
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-plex: "IBM Plex Mono", monospace;
+  --font-inter: "Inter", sans-serif;
+}
+
+body {
+  @apply bg-paper text-primary-text font-plex overflow-x-hidden;
+  /* Paper grain texture */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Custom classes for receipt edges */
+.receipt-edge-top {
+  clip-path: polygon(
+    0% 0%, 2% 5px, 4% 0%, 6% 5px, 8% 0%, 10% 5px, 12% 0%, 14% 5px, 16% 0%, 18% 5px, 20% 0%, 
+    22% 5px, 24% 0%, 26% 5px, 28% 0%, 30% 5px, 32% 0%, 34% 5px, 36% 0%, 38% 5px, 40% 0%, 
+    42% 5px, 44% 0%, 46% 5px, 48% 0%, 50% 5px, 52% 0%, 54% 5px, 56% 0%, 58% 5px, 60% 0%, 
+    62% 5px, 64% 0%, 66% 5px, 68% 0%, 70% 5px, 72% 0%, 74% 5px, 76% 0%, 78% 5px, 80% 0%, 
+    82% 5px, 84% 0%, 86% 5px, 88% 0%, 90% 5px, 92% 0%, 94% 5px, 96% 0%, 98% 5px, 100% 0%, 
+    100% 100%, 0% 100%
+  );
+}
+
+.receipt-edge-bottom {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%, 98% calc(100% - 5px), 96% 100%, 94% calc(100% - 5px), 92% 100%, 
+    90% calc(100% - 5px), 88% 100%, 86% calc(100% - 5px), 84% 100%, 82% calc(100% - 5px), 80% 100%, 
+    78% calc(100% - 5px), 76% 100%, 74% calc(100% - 5px), 72% 100%, 70% calc(100% - 5px), 68% 100%, 
+    66% calc(100% - 5px), 64% 100%, 62% calc(100% - 5px), 60% 100%, 58% calc(100% - 5px), 56% 100%, 
+    54% calc(100% - 5px), 52% 100%, 50% calc(100% - 5px), 48% 100%, 46% calc(100% - 5px), 44% 100%, 
+    42% calc(100% - 5px), 40% 100%, 38% calc(100% - 5px), 36% 100%, 34% calc(100% - 5px), 32% 100%, 
+    30% calc(100% - 5px), 28% 100%, 26% calc(100% - 5px), 24% 100%, 22% calc(100% - 5px), 20% 100%, 
+    18% calc(100% - 5px), 16% 100%, 14% calc(100% - 5px), 12% 100%, 10% calc(100% - 5px), 8% 100%, 
+    6% calc(100% - 5px), 4% 100%, 2% calc(100% - 5px), 0% 100%
+  );
+}
+
+.receipt-edge-right {
+  clip-path: polygon(
+    0% 0%, 100% 0%, calc(100% - 5px) 2%, 100% 4%, calc(100% - 5px) 6%, 100% 8%, calc(100% - 5px) 10%, 
+    100% 12%, calc(100% - 5px) 14%, 100% 16%, calc(100% - 5px) 18%, 100% 20%, calc(100% - 5px) 22%, 
+    100% 24%, calc(100% - 5px) 26%, 100% 28%, calc(100% - 5px) 30%, 100% 32%, calc(100% - 5px) 34%, 
+    100% 36%, calc(100% - 5px) 38%, 100% 40%, calc(100% - 5px) 42%, 100% 44%, calc(100% - 5px) 46%, 
+    100% 48%, calc(100% - 5px) 50%, 100% 52%, calc(100% - 5px) 54%, 100% 56%, calc(100% - 5px) 58%, 
+    100% 60%, calc(100% - 5px) 62%, 100% 64%, calc(100% - 5px) 66%, 100% 68%, calc(100% - 5px) 70%, 
+    100% 72%, calc(100% - 5px) 74%, 100% 76%, calc(100% - 5px) 78%, 100% 80%, calc(100% - 5px) 82%, 
+    100% 84%, calc(100% - 5px) 86%, 100% 88%, calc(100% - 5px) 90%, 100% 92%, calc(100% - 5px) 94%, 
+    100% 96%, calc(100% - 5px) 98%, 100% 100%, 0% 100%
+  );
+}
+
+.ticket-zigzag {
+  -webkit-mask-box-image: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 H24 V24 H0 Z M8,0 L12,4 L16,0 Z M8,24 L12,20 L16,24 Z M0,8 L4,12 L0,16 Z M24,8 L20,12 L24,16 Z' fill='black' fill-rule='evenodd'/%3E%3C/svg%3E") 8 repeat;
+  mask-border: url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 H24 V24 H0 Z M8,0 L12,4 L16,0 Z M8,24 L12,20 L16,24 Z M0,8 L4,12 L0,16 Z M24,8 L20,12 L24,16 Z' fill='black' fill-rule='evenodd'/%3E%3C/svg%3E") 8 repeat;
+}
+
+.ticket-edge-horizontal {
+  clip-path: polygon(
+    5px 0%, calc(100% - 5px) 0%, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0% calc(100% - 5px), 0% 5px
+  );
+}
+
+.button-zigzag-x {
+  clip-path: polygon(
+    0% 0%, 100% 0%,
+    calc(100% - 8px) 10%, 100% 20%, calc(100% - 8px) 30%, 100% 40%, calc(100% - 8px) 50%, 100% 60%, calc(100% - 8px) 70%, 100% 80%, calc(100% - 8px) 90%, 100% 100%,
+    0% 100%,
+    8px 90%, 0% 80%, 8px 70%, 0% 60%, 8px 50%, 0% 40%, 8px 30%, 0% 20%, 8px 10%, 0% 0%
+  );
+}
+
+.form-jagged-edge {
+  clip-path: polygon(
+    0% 0%, 2% 4px, 4% 0%, 6% 4px, 8% 0%, 10% 4px, 12% 0%, 14% 4px, 16% 0%, 18% 4px, 20% 0%, 22% 4px, 24% 0%, 26% 4px, 28% 0%, 30% 4px, 32% 0%, 34% 4px, 36% 0%, 38% 4px, 40% 0%, 42% 4px, 44% 0%, 46% 4px, 48% 0%, 50% 4px, 52% 0%, 54% 4px, 56% 0%, 58% 4px, 60% 0%, 62% 4px, 64% 0%, 66% 4px, 68% 0%, 70% 4px, 72% 0%, 74% 4px, 76% 0%, 78% 4px, 80% 0%, 82% 4px, 84% 0%, 86% 4px, 88% 0%, 90% 4px, 92% 0%, 94% 4px, 96% 0%, 98% 4px, 100% 0%,
+    100% 2%, calc(100% - 4px) 4%, 100% 6%, calc(100% - 4px) 8%, 100% 10%, calc(100% - 4px) 12%, 100% 14%, calc(100% - 4px) 16%, 100% 18%, calc(100% - 4px) 20%, 100% 22%, calc(100% - 4px) 24%, 100% 26%, calc(100% - 4px) 28%, 100% 30%, calc(100% - 4px) 32%, 100% 34%, calc(100% - 4px) 36%, 100% 38%, calc(100% - 4px) 40%, 100% 42%, calc(100% - 4px) 44%, 100% 46%, calc(100% - 4px) 48%, 100% 50%, calc(100% - 4px) 52%, 100% 54%, calc(100% - 4px) 56%, 100% 58%, calc(100% - 4px) 60%, 100% 62%, calc(100% - 4px) 64%, 100% 66%, calc(100% - 4px) 68%, 100% 70%, calc(100% - 4px) 72%, 100% 74%, calc(100% - 4px) 76%, 100% 78%, calc(100% - 4px) 80%, 100% 82%, calc(100% - 4px) 84%, 100% 86%, calc(100% - 4px) 88%, 100% 90%, calc(100% - 4px) 92%, 100% 94%, calc(100% - 4px) 96%, 100% 98%, calc(100% - 4px) 100%, 100% 100%,
+    98% calc(100% - 4px), 96% 100%, 94% calc(100% - 4px), 92% 100%, 90% calc(100% - 4px), 88% 100%, 86% calc(100% - 4px), 84% 100%, 82% calc(100% - 4px), 80% 100%, 78% calc(100% - 4px), 76% 100%, 74% calc(100% - 4px), 72% 100%, 70% calc(100% - 4px), 68% 100%, 66% calc(100% - 4px), 64% 100%, 62% calc(100% - 4px), 60% 100%, 58% calc(100% - 4px), 56% 100%, 54% calc(100% - 4px), 52% 100%, 50% calc(100% - 4px), 48% 100%, 46% calc(100% - 4px), 44% 100%, 42% calc(100% - 4px), 40% 100%, 38% calc(100% - 4px), 36% 100%, 34% calc(100% - 4px), 32% 100%, 30% calc(100% - 4px), 28% 100%, 26% calc(100% - 4px), 24% 100%, 22% calc(100% - 4px), 20% 100%, 18% calc(100% - 4px), 16% 100%, 14% calc(100% - 4px), 12% 100%, 10% calc(100% - 4px), 8% 100%, 6% calc(100% - 4px), 4% 100%, 2% calc(100% - 4px), 0% 100%,
+    0% 98%, 4px 96%, 0% 94%, 4px 92%, 0% 90%, 4px 88%, 0% 86%, 4px 84%, 0% 82%, 4px 80%, 0% 78%, 4px 76%, 0% 74%, 4px 72%, 0% 70%, 4px 68%, 0% 66%, 4px 64%, 0% 62%, 4px 60%, 0% 58%, 4px 56%, 0% 54%, 4px 52%, 0% 50%, 4px 48%, 0% 46%, 4px 44%, 0% 42%, 4px 40%, 0% 38%, 4px 36%, 0% 34%, 4px 32%, 0% 30%, 4px 28%, 0% 26%, 4px 24%, 0% 22%, 4px 20%, 0% 18%, 4px 16%, 0% 14%, 4px 12%, 0% 10%, 4px 8%, 0% 6%, 4px 4%, 0% 2%, 0% 0%
+  );
+}
+
+.ticket-button {
+  background-image: radial-gradient(circle at 0px 50%, transparent 4px, var(--color-button-black) 4.5px),
+                    radial-gradient(circle at 100% 50%, transparent 4px, var(--color-button-black) 4.5px);
+  background-size: 50% 100%, 50% 100%;
+  background-position: left, right;
+  background-repeat: no-repeat;
+}
+
+.receipt-button {
+  border: 1px dashed var(--color-borders);
+  background-image: radial-gradient(circle at 0px 50%, transparent 4px, white 4.5px),
+                    radial-gradient(circle at 100% 50%, transparent 4px, white 4.5px);
+  background-size: 50% 100%, 50% 100%;
+  background-position: left, right;
+  background-repeat: no-repeat;
+}
+
+.dashed-line-x {
+  background-image: linear-gradient(to right, var(--color-receipt-lines) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+.dashed-line-y {
+  background-image: linear-gradient(to bottom, var(--color-receipt-lines) 50%, transparent 50%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+}
