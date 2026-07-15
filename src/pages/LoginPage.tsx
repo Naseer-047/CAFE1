@@ -163,14 +163,7 @@ const LeafBadgeSvg = () => (
   </svg>
 );
 
-const CupBadgeSvg = () => (
-  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full text-primary-text">
-    <path d="M 10 28 L 30 28 M 12 16 L 28 16 L 26 26 C 25 30, 15 30, 14 26 Z" />
-    <path d="M 28 18 C 32 18, 32 24, 27 24" />
-    <path d="M 17 8 Q 15 4 18 0" strokeWidth="1" />
-    <path d="M 23 9 Q 25 5 22 1" strokeWidth="1" />
-  </svg>
-);
+
 
 const SocialSvg = ({ type }: { type: 'ig' | 'fb' | 'tw' | 'cup' }) => {
   if (type === 'ig') return (
